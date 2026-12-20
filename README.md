@@ -11,7 +11,7 @@ Projeto da Pós-Graduação em Engenharia de Software da PUC-Rio. O sistema de c
 
 - `app_api/` — API principal (Flask, Flask-OpenAPI3, SQLAlchemy e MySQL), que carrega o modelo.
 - `cep_service/` — microsserviço Flask responsável pela consulta de endereços à API ViaCEP.
-- `classificacao_uvas.ipynb` — notebook de treinamento e avaliação, executável no Google Colab.
+- [classificao_uvas.ipynb](classificao_uvas.ipynb) — notebook de treinamento e avaliação ([abrir no Google Colab](https://colab.research.google.com/github/bonilha-rogante/puc_mvp_sprint3_backend/blob/main/classificao_uvas.ipynb)).
 - `app_api/ml/wine_model.joblib` — pipeline treinado, contendo o CountVectorizer e o SVM.
 - `app_api/tests/` — conjunto de teste e teste automatizado com PyTest.
 
