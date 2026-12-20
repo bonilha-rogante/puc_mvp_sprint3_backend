@@ -128,16 +128,17 @@ Base.metadata.create_all(engine)
 docker rm -f app_api
 ```
 
+## Lista de vinhos para teste no ML
 
-## Lista de Vinhos para teste no ML
-| Nome (`title`)            | País (`country`)  | Região (`province`)   |  Uva esperada |
-La Patache 2006 Médoc	    |   France          |   Bordeaux	        | Cabernet Sauvignon
-Colcanyon 2010	            |   US              |	California	        |Cabernet Sauvignon
-Laroche 2006 Chablis	    |   France          |	Burgundy	        |Chardonnay
-Meiomi 2016	                |   US              |	California	        |Chardonnay
-Bomb 2009	                |   US              |	Oregon	            |Pinot Noir
-Louis Latour 2012 Beaune    |	France          |	Burgundy	        |Pinot Noir
-Coiled 2011	                |   US              |	Idaho	            |Riesling
-Hugel 2010                  |	France          |	Alsace	            |Riesling
-Villebois 2014 Sancerre	    |   France          |	Loire Valley	    |Sauvignon Blanc
-Michel Vattan 2010 Sancerre	|   France          |	Loire Valley	    |Sauvignon Blanc
+| Nome (`title`) | País (`country`) | Região (`province`) | Uva esperada |
+| --- | --- | --- | --- |
+| La Patache 2006 Médoc | France | Bordeaux | Cabernet Sauvignon |
+| Colcanyon 2010 | US | California | Cabernet Sauvignon |
+| Laroche 2006 Chablis | France | Burgundy | Chardonnay |
+| Meiomi 2016 | US | California | Chardonnay |
+| Bomb 2009 | US | Oregon | Pinot Noir |
+| Louis Latour 2012 Beaune | France | Burgundy | Pinot Noir |
+| Coiled 2011 | US | Idaho | Riesling |
+| Hugel 2010 | France | Alsace | Riesling |
+| Villebois 2014 Sancerre | France | Loire Valley | Sauvignon Blanc |
+| Michel Vattan 2010 Sancerre | France | Loire Valley | Sauvignon Blanc |

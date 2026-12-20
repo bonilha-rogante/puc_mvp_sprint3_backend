@@ -89,6 +89,23 @@ curl -X POST http://localhost:5001/wine/predict \
 
 A resposta contém a chave `variety` com a variedade prevista.
 
+### Vinhos para testar no Swagger ou no frontend
+
+Utilize os exemplos abaixo para realizar predições. Alguns nomes foram abreviados para facilitar o preenchimento. A variedade esperada corresponde ao dataset; o resultado previsto pelo modelo pode variar.
+
+| Nome (`title`) | País (`country`) | Região (`province`) | Uva esperada |
+| --- | --- | --- | --- |
+| La Patache 2006 Médoc | France | Bordeaux | Cabernet Sauvignon |
+| Colcanyon 2010 | US | California | Cabernet Sauvignon |
+| Laroche 2006 Chablis | France | Burgundy | Chardonnay |
+| Meiomi 2016 | US | California | Chardonnay |
+| Bomb 2009 | US | Oregon | Pinot Noir |
+| Louis Latour 2012 Beaune | France | Burgundy | Pinot Noir |
+| Coiled 2011 | US | Idaho | Riesling |
+| Hugel 2010 | France | Alsace | Riesling |
+| Villebois 2014 Sancerre | France | Loire Valley | Sauvignon Blanc |
+| Michel Vattan 2010 Sancerre | France | Loire Valley | Sauvignon Blanc |
+
 ### 5. Executar o frontend
 
 Siga as instruções do [repositório do frontend](https://github.com/bonilha-rogante/puc_mvp_sprint3_frontend).
