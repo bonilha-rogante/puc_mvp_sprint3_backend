@@ -1,6 +1,6 @@
 # app_api — API Principal
 
-API principal do MVP da Sprint 2. Centraliza as regras de negócio, orquestra a comunicação com o `cep_service` e persiste dados no MySQL.
+API principal do MVP da Sprint 3. Centraliza as regras de negócio, orquestra a comunicação com o `cep_service`, persiste dados no MySQL e realiza a classificação de variedades de uva.
 
 ## Responsabilidade
 
@@ -8,6 +8,7 @@ API principal do MVP da Sprint 2. Centraliza as regras de negócio, orquestra a 
 - CRUD de produtos (associados ao usuário logado)
 - Consulta de CEP — delegada ao microsserviço `cep_service`
 - Persistência no MySQL
+- Classificação de variedades de uva com o modelo de Machine Learning
 
 ## Tecnologias
 
@@ -17,6 +18,8 @@ API principal do MVP da Sprint 2. Centraliza as regras de negócio, orquestra a 
 - PyMySQL (driver MySQL)
 - Pydantic (validação de schemas)
 - python-dotenv (variáveis de ambiente)
+- Scikit-learn e Joblib (classificação de vinhos)
+- PyTest (teste de desempenho do modelo)
 - Docker
 
 ## Variáveis de ambiente
@@ -28,7 +31,7 @@ DB_USER=root
 DB_PASSWORD=
 DB_HOST=host.docker.internal
 DB_PORT=3306
-DB_NAME=mvp_02
+DB_NAME=mvp_03
 CEP_SERVICE_URL=http://cep_service:5002
 ```
 ### Ajustes conforme seu ambiente
@@ -38,7 +41,7 @@ CEP_SERVICE_URL=http://cep_service:5002
 | `DB_USER` | `root` | Usuário do MySQL |
 | `DB_PASSWORD` | *(vazio)* | Senha do MySQL |
 | `DB_HOST` | `host.docker.internal` | **Sempre este valor** no Docker (MySQL está fora dos containers) |
-| `DB_NAME` | `mvp_02` | Nome do banco criado no MySQL |
+| `DB_NAME` | `mvp_03` | Nome do banco criado no MySQL |
 | `CEP_SERVICE_URL` | `http://cep_service:5002` | Nome do container do `cep_service` |
 
 ## Como executar
@@ -47,7 +50,7 @@ CEP_SERVICE_URL=http://cep_service:5002
 
 - **Docker** instalado e rodando
 - **MySQL** rodando na máquina host (porta 3306)
-- Banco `mvp_02` criado (ver abaixo)
+- Banco `mvp_03` criado (ver abaixo)
 - Container do `cep_service` já rodando
 
 ### 1. Criar o banco de dados
@@ -66,7 +69,7 @@ Ver seção **Variáveis de ambiente** acima.
 
 ### 3. Buildar a imagem
 
-Na **raiz do projeto** (`mvp_sprint_2/`):
+Na **raiz do projeto** (`puc_mvp_sprint3_backend/`):
 
 ```bash
 docker build -t app_api ./app_api
@@ -81,7 +84,7 @@ docker network create mvp_network
 ### 5. Subir o container
 
 ```bash
-docker run -d --name app_api --network mvp_network -p 5001:5001 app_api
+docker run -d --name app_api --network mvp_network --env-file app_api/.env -p 5001:5001 app_api
 ```
 
 ### 6. Verificar que está rodando
@@ -109,7 +112,7 @@ DB_USER = os.getenv('DB_USER', 'root')
 DB_PASSWORD = os.getenv('DB_PASSWORD', '')
 DB_HOST = os.getenv('DB_HOST', '127.0.0.1')
 DB_PORT = os.getenv('DB_PORT', '3306')
-DB_NAME = os.getenv('DB_NAME', 'mvp_02')
+DB_NAME = os.getenv('DB_NAME', 'mvp_03')
 
 db_url = f'mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4'
 

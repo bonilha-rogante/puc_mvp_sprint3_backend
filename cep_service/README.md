@@ -1,6 +1,6 @@
 # cep_service — Microsserviço de Consulta de CEP
 
-Microsserviço responsável por consultar endereços a partir de um CEP, utilizando a API pública [ViaCEP](https://viacep.com.br/). Faz parte do MVP da Sprint 2.
+Microsserviço responsável por consultar endereços a partir de um CEP, utilizando a API pública [ViaCEP](https://viacep.com.br/). Faz parte do MVP da Sprint 3.
 
 ## Responsabilidade
 
@@ -53,7 +53,7 @@ curl http://localhost:5002/cep/05438200
 
 ### 1. Buildar a imagem
 
-Na **raiz do projeto** (`mvp_sprint_2/`):
+Na **raiz do projeto** (`puc_mvp_sprint3_backend/`):
 
 ```bash
 docker build -t cep_service ./cep_service

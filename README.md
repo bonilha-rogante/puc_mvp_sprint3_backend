@@ -38,10 +38,10 @@ O SVM foi selecionado com `C=0.1`, sem padronização adicional. No conjunto de 
 
 - Docker instalado e em execução.
 - MySQL em execução na máquina host, na porta 3306.
-- Banco de dados `mvp_02` criado no MySQL.
+- Banco de dados `mvp_03` criado no MySQL.
 
 ```sql
-CREATE DATABASE IF NOT EXISTS mvp_02;
+CREATE DATABASE IF NOT EXISTS mvp_03;
 ```
 
 ### 1. Clonar o backend
